@@ -166,7 +166,7 @@ def add_child_classes(node):
         ]
 
 
-class Panels(SphinxDirective):
+class Panels():
     """Two Column Panels."""
 
     has_content = True
