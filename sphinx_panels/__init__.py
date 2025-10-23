@@ -140,18 +140,18 @@ def parse_single_panel(
 
     if header_split is not None:
         header_content = content[opt_offset:header_split]
-        header_offset = content_offset + offset + opt_offset
+        header_offset = content_offset + opt_offset
         body_start = header_split + 1
         output["header"] = (header_content, header_offset)
 
     if footer_split is not None:
         footer_content = content[footer_split + 1 :]
-        footer_offset = content_offset + offset + footer_split
+        footer_offset = content_offset + footer_split
         body_end = footer_split
         output["footer"] = (footer_content, footer_offset)
 
     body_content = content[body_start:body_end]
-    body_offset = content_offset + offset + body_start
+    body_offset = content_offset + body_start
     output["body"] = (body_content, body_offset)
     return output
 
