@@ -120,20 +120,6 @@ def parse_single_panel(
 
     # parse the classes required for this panel, and top/bottom images
     classes = default_classes.copy()
-    for opt_offset, line in enumerate(content):
-        opt_match = RE_OPTIONS.match(line)
-        if not opt_match:
-            break
-        body_start += 1
-        if opt_match.group(1) in ["img-top", "img-bottom"]:
-            output[opt_match.group(1)] = opt_match.group(3)
-            continue
-        if opt_match.group(2) == "+":
-            classes[opt_match.group(1)] = (
-                classes.get(opt_match.group(1), []) + opt_match.group(3).split()
-            )
-        else:
-            classes[opt_match.group(1)] = opt_match.group(3).split()
 
     if classes:
         output["classes"] = classes
