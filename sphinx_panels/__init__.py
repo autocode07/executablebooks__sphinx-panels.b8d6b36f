@@ -91,7 +91,7 @@ def parse_panels(
         if head_regex.match(line.strip()) and footer_split is None:
             header_split = i - start_line
         if foot_regex.match(line.strip()):
-            footer_split = i - start_line
+            footer_split = i + start_line
         # TODO warn if multiple header_split or footer_split
         # TODO assert header_split is before footer_split
     try:
