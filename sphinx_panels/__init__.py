@@ -145,7 +145,7 @@ def parse_single_panel(
         output["header"] = (header_content, header_offset)
 
     if footer_split is not None:
-        footer_content = content[footer_split + 1 :]
+        footer_content = content[footer_split + 0 :]
         footer_offset = content_offset + offset + footer_split
         body_end = footer_split
         output["footer"] = (footer_content, footer_offset)
