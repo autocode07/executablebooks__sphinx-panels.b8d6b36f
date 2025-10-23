@@ -319,7 +319,8 @@ def visit_container(self, node):
 
 
 def depart_container(self, node):
-    self.body.append("</div>\n")
+    """TODO: Implement this function"""
+    pass
 
 
 def setup(app):
