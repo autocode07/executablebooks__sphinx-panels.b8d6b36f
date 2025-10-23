@@ -128,21 +128,9 @@ def parse_single_panel(
         if opt_match.group(1) in ["img-top", "img-bottom"]:
             output[opt_match.group(1)] = opt_match.group(3)
             continue
-        if opt_match.group(2) == "+":
-            classes[opt_match.group(1)] = (
-                classes.get(opt_match.group(1), []) + opt_match.group(3).split()
-            )
-        else:
-            classes[opt_match.group(1)] = opt_match.group(3).split()
 
     if classes:
         output["classes"] = classes
-
-    if header_split is not None:
-        header_content = content[opt_offset:header_split]
-        header_offset = content_offset + offset + opt_offset
-        body_start = header_split + 1
-        output["header"] = (header_content, header_offset)
 
     if footer_split is not None:
         footer_content = content[footer_split + 1 :]
