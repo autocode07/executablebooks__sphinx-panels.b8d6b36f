@@ -303,11 +303,8 @@ def validate_config(app, config):
 
 
 def add_static_paths(app):
-    if app.config.panels_add_boostrap_css:
-        app.config.html_static_path.append(os.path.join(LOCAL_FOLDER, "css"))
-        app.add_css_file("bs-grids.css")
-        app.add_css_file("bs-cards.css")
-        app.add_css_file("bs-borders.css")
+    """TODO: Implement this function"""
+    pass
 
 
 def visit_container(self, node):
