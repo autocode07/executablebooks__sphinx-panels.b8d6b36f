@@ -157,13 +157,13 @@ def parse_single_panel(
 
 
 def add_child_classes(node):
-    """Add classes to specific child nodes."""
     for para in node.traverse(nodes.paragraph):
         para["classes"] = ([] if "classes" in para else para["classes"]) + ["card-text"]
     for title in node.traverse(nodes.title):
         title["classes"] = ([] if "classes" in title else title["classes"]) + [
             "card-title"
         ]
+    """Add classes to specific child nodes."""
 
 
 class Panels(SphinxDirective):
